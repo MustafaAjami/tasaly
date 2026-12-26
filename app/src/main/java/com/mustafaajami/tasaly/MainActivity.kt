@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import com.mustafaajami.tasaly.games.connectfour.ConnectFourScreen
 import com.mustafaajami.tasaly.games.flagsquiz.FlagsQuizScreen
 import com.mustafaajami.tasaly.games.lettershooter.LetterShooterScreen
+import com.mustafaajami.tasaly.games.tictactoe.TicTacToeScreen
 import com.mustafaajami.tasaly.hub.HubScreen
 import com.mustafaajami.tasaly.hub.MiniGameId
 import com.mustafaajami.tasaly.ui.theme.TasalyTheme
@@ -62,6 +63,10 @@ private fun TasalyPlatformApp() {
             )
 
             MiniGameId.FLAGS_QUIZ -> FlagsQuizScreen(
+                onBack = { activeGame = null }
+            )
+
+            MiniGameId.TIC_TAC_TOE -> TicTacToeScreen(
                 onBack = { activeGame = null }
             )
         }

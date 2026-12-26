@@ -5,7 +5,8 @@ import androidx.compose.ui.graphics.Color
 enum class MiniGameId {
     LETTER_SHOOTER,
     CONNECT_FOUR,
-    FLAGS_QUIZ
+    FLAGS_QUIZ,
+    TIC_TAC_TOE
 }
 
 data class MiniGameDescriptor(
@@ -23,7 +24,7 @@ object MiniGamesCatalog {
         MiniGameDescriptor(
             id = MiniGameId.LETTER_SHOOTER,
             title = "صائد الحروف",
-            subtitle = "استمع للحرف وأطلق النار عليه قبل سقوطه",
+            subtitle = "أحرف عربية بالصوت",
             badge = "صوت وحركة",
             gradientStart = Color(0xFF4F46E5),
             gradientEnd = Color(0xFF0EA5E9),
@@ -32,7 +33,7 @@ object MiniGamesCatalog {
         MiniGameDescriptor(
             id = MiniGameId.CONNECT_FOUR,
             title = "الأربعة تربح",
-            subtitle = "كوّن صفاً من 4 أقراص ضد الذكاء الاصطناعي أو صديقك",
+            subtitle = "4 أقراص متتالية",
             badge = "استراتيجية",
             gradientStart = Color(0xFFDC2626),
             gradientEnd = Color(0xFFF59E0B),
@@ -41,11 +42,20 @@ object MiniGamesCatalog {
         MiniGameDescriptor(
             id = MiniGameId.FLAGS_QUIZ,
             title = "أعلام ولغات",
-            subtitle = "اختبر معلوماتك في أعلام دول العالم ولغاتها الرسمية",
+            subtitle = "مسابقة دول العالم",
             badge = "مسابقة",
             gradientStart = Color(0xFF059669),
             gradientEnd = Color(0xFF14B8A6),
             accentColor = Color(0xFF34D399)
+        ),
+        MiniGameDescriptor(
+            id = MiniGameId.TIC_TAC_TOE,
+            title = "إكس أو",
+            subtitle = "تحدي XO الكلاسيكي",
+            badge = "ذكاء سريع",
+            gradientStart = Color(0xFF7C3AED),
+            gradientEnd = Color(0xFFDB2777),
+            accentColor = Color(0xFFF472B6)
         )
     )
 }

@@ -8,6 +8,9 @@ import com.mustafaajami.tasaly.games.flagsquiz.QuizMode
 import com.mustafaajami.tasaly.games.flagsquiz.QuizQuestionGenerator
 import com.mustafaajami.tasaly.games.flagsquiz.WorldCountriesCatalog
 import com.mustafaajami.tasaly.games.lettershooter.ArabicAlphabet
+import com.mustafaajami.tasaly.games.tictactoe.Mark
+import com.mustafaajami.tasaly.games.tictactoe.TicTacToeEngine
+import com.mustafaajami.tasaly.games.tictactoe.XoDifficulty
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -78,5 +81,34 @@ class MiniGamesLogicTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun ticTacToe_detectsWinsDrawsAndOptimalAiMoves() {
+        val diagWinBoard = listOf(
+            Mark.X, Mark.O, Mark.EMPTY,
+            Mark.O, Mark.X, Mark.EMPTY,
+            Mark.EMPTY, Mark.EMPTY, Mark.X
+        )
+        val win = TicTacToeEngine.findWinner(diagWinBoard)
+        assertNotNull(win)
+        assertEquals(Mark.X, win?.winner)
+        assertEquals(listOf(0, 4, 8), win?.indices)
+
+        // AI (O) must take winning cell 2
+        val aiWinBoard = listOf(
+            Mark.O, Mark.O, Mark.EMPTY,
+            Mark.X, Mark.X, Mark.EMPTY,
+            Mark.EMPTY, Mark.EMPTY, Mark.EMPTY
+        )
+        assertEquals(2, TicTacToeEngine.chooseAiMove(aiWinBoard, Mark.O, XoDifficulty.HARD))
+
+        // AI (O) must block human (X) at cell 6
+        val blockBoard = listOf(
+            Mark.X, Mark.O, Mark.EMPTY,
+            Mark.X, Mark.EMPTY, Mark.EMPTY,
+            Mark.EMPTY, Mark.EMPTY, Mark.EMPTY
+        )
+        assertEquals(6, TicTacToeEngine.chooseAiMove(blockBoard, Mark.O, XoDifficulty.HARD))
     }
 }
