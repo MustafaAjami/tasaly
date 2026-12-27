@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>تسالي — منصة الألعاب العربية الصغيرة</title>
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="تسالي">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root { --bg: #0b1020; --card: #1c2544; --cyan: #22d3ee; --purple: #8b5cf6; --gold: #fbbf24; --green: #10b981; --red: #ef4444; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(180deg,#0e1630,#0b1020,#080c18); color: #f8fafc; font-family: "Tajawal",-apple-system,"Segoe UI",Tahoma,sans-serif; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+    .app { max-width: 520px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 14px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 46px; height: 46px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.25); }
+    .brand h1 { margin: 0; font-size: 22px; }
+    .brand p { margin: 0; font-size: 12px; color: #94a3b8; }
+    .pill { background: #1e294a; border: 1px solid rgba(34,211,238,.35); color: var(--cyan); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .game-card { border-radius: 22px; padding: 18px 12px; text-align: center; cursor: pointer; border: 1px solid rgba(255,255,255,.22); transition: transform .12s; }
+    .game-card:active { transform: scale(.97); }
+    .game-ico { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 15px; background: rgba(15,23,42,.35); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .game-card h3 { margin: 0 0 4px; font-size: 17px; }
+    .game-card p { margin: 0; font-size: 12px; opacity: .88; }
+    .btn { border: 0; border-radius: 14px; padding: 11px 16px; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+    .btn-cyan { background: var(--cyan); color: #041d29; }
+    .btn-dark { background: #24325b; color: #fff; }
+    .btn-green { background: var(--green); color: #032318; }
+    .panel { background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 16px; margin-bottom: 12px; }
+    .seg { display: flex; gap: 8px; margin-bottom: 12px; }
+    .seg button { flex: 1; padding: 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); background: #141b33; color: #cbd5e1; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .seg button.active { background: var(--cyan); color: #041d29; border-color: var(--cyan); }
+    /* Connect 4 */
+    .c4-board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; background: #1d4ed8; padding: 10px; border-radius: 18px; border: 2px solid #60a5fa; }
+    .c4-cell { aspect-ratio: 1; border-radius: 50%; background: #0b1020; cursor: pointer; transition: transform .12s; box-shadow: inset 0 3px 6px rgba(0,0,0,.5); }
+    .c4-cell.p1 { background: radial-gradient(circle at 30% 30%, #f87171, #dc2626); }
+    .c4-cell.p2 { background: radial-gradient(circle at 30% 30%, #fde047, #eab308); }
+    .c4-cell.win { box-shadow: 0 0 0 3px #fff, 0 0 16px #fff; }
+    /* Tic Tac Toe */
+    .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 340px; margin: 12px auto; }
+    .ttt-cell { aspect-ratio: 1; border-radius: 18px; background: #141b33; border: 1.5px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; cursor: pointer; }
+    .ttt-cell.x { color: var(--cyan); }
+    .ttt-cell.o { color: var(--gold); }
+    .ttt-cell.win { border-color: var(--green); background: rgba(16,185,129,.22); }
+    /* Quiz */
+    .quiz-opt { width: 100%; text-align: right; padding: 14px 16px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.15); background: var(--card); color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .quiz-opt.flag-grid { text-align: center; font-size: 46px; padding: 14px; margin: 0; }
+    .quiz-opt.ok { background: rgba(16,185,129,.28); border-color: var(--green); }
+    .quiz-opt.bad { background: rgba(239,68,68,.28); border-color: var(--red); }
+    .timer-bar { height: 7px; background: #1a2540; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+    .timer-fill { height: 100%; background: var(--green); transition: width .25s linear; }
+    /* Shooter */
+    .shooter-wrap { position: relative; flex: 1; min-height: 460px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(34,211,238,.25); background: #070b1a; }
+    canvas#shooterCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    .overlay { position: absolute; inset: 0; background: rgba(6,10,23,.85); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .ios-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 999; background: rgba(20,27,51,.96); color: #fde68a; border: 1px solid rgba(251,191,36,.5); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; display: none; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div id="root" class="app"></div>
+  <div id="iosBar" class="ios-bar">
+    <div style="flex:1"><strong style="color:#fbbf24">لتثبيت تسالي على شاشة الآيفون:</strong> اضغط <b>مشاركة ⬆</b> في Safari ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
+    <button id="closeIosBar" class="btn btn-cyan" style="padding:4px 10px">✕</button>
+  </div>
+  <script>
+  (function () {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isIOS && !standalone) {
+      const b = document.getElementById('iosBar'); b.style.display = 'flex';
+      document.getElementById('closeIosBar').onclick = () => b.style.display = 'none';
+    }
+
+    const root = document.getElementById('root');
+    let activeCleanup = null;
+    function setView(renderFn) {
+      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      activeCleanup = renderFn() || null;
+    }
+
+    // WebAudio SFX
+    let actx = null;
+    function beep(freq, dur, type='sine', gain=0.18) {
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(gain, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    // ================= HUB =================
+    function showHub() {
+      root.innerHTML = `
+        <div class="topbar">
+          <div class="brand"><img src="icon.png" alt="تسالي"><div><h1>تسالي</h1><p>منصة الألعاب العربية الصغيرة</p></div></div>
+          <span class="pill">4 ألعاب</span>
+        </div>
+        <p style="color:#94a3b8;margin:0 0 12px;font-weight:700">اختر لعبتك للبدء</p>
+        <div class="hub-grid">
+          <div class="game-card" data-g="shooter" style="background:linear-gradient(135deg,#0284c7,#7c3aed)">
+            <div class="game-ico">🎯</div><h3>صائد الحروف</h3><p>استمع وأطلق على الحرف</p>
+          </div>
+          <div class="game-card" data-g="c4" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">
+            <div class="game-ico">🔴</div><h3>الأربعة تربح</h3><p>ضد الذكاء أو صديق</p>
+          </div>
+          <div class="game-card" data-g="quiz" style="background:linear-gradient(135deg,#059669,#0d9488)">
+            <div class="game-ico">🌍</div><h3>أعلام ولغات</h3><p>42 دولة ولغة</p>
+          </div>
+          <div class="game-card" data-g="ttt" style="background:linear-gradient(135deg,#d97706,#ea580c)">
+            <div class="game-ico">❌</div><h3>إكس أو (XO)</h3><p>تحدّي سريع وممتع</p>
+          </div>
+        </div>`;
+      root.querySelectorAll('[data-g]').forEach((el) => el.onclick = () => {
+        const g = el.dataset.g;
+        if (g === 'shooter') setView(showShooter);
+        else if (g === 'c4') setView(showConnectFour);
+        else if (g === 'quiz') setView(showQuiz);
+        else setView(showTicTacToe);
+      });
+    }
+
+    // ================= 1. LETTER SHOOTER =================
+    const LETTERS = [
+      ['أ','ألف','#38bdf8'],['ب','باء','#a855f7'],['ت','تاء','#fb7185'],['ث','ثاء','#34d399'],
+      ['ج','جيم','#fbbf24'],['ح','حاء','#60a5fa'],['خ','خاء','#f472b6'],['د','دال','#2dd4bf'],
+      ['ذ','ذال','#38bdf8'],['ر','راء','#a855f7'],['ز','زاي','#fb7185'],['س','سين','#34d399'],
+      ['ش','شين','#fbbf24'],['ص','صاد','#60a5fa'],['ض','ضاد','#f472b6'],['ط','طاء','#2dd4bf'],
+      ['ظ','ظاء','#38bdf8'],['ع','عين','#a855f7'],['غ','غين','#fb7185'],['ف','فاء','#34d399'],
+      ['ق','قاف','#fbbf24'],['ك','كاف','#60a5fa'],['ل','لام','#f472b6'],['م','ميم','#2dd4bf'],
+      ['ن','نون','#38bdf8'],['هـ','هاء','#a855f7'],['و','واو','#fb7185'],['ي','ياء','#34d399']
+    ];
+    function speakArabic(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-SA'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function showShooter() {
+      let best = +(localStorage.getItem('tasaly_shooter_best') || 0);
+      let score = 0, lives = 4, combo = 0, showHint = true, muted = false, running = false, raf = 0;
+      let target = null, orbs = [], lasers = [], sparks = [], angle = -Math.PI / 2, lastT = 0, spawnAcc = 0;
+
+      root.innerHTML = `
+        <div class="topbar">
+          <button id="bk" class="btn btn-dark" style="padding:8px 12px">← عودة</button>
+          <div style="text-align:center"><strong id="scEl">النقاط: 0 • الأعلى: ${best}</strong><div id="lvEl" style="color:#ef4444;font-size:15px">❤️❤️❤️❤️</div></div>
+          <div style="display:flex;gap:6px">
+            <button id="hintBtn" class="btn btn-dark" style="padding:8px 10px" title="إظهار الحرف">👁</button>
+            <button id="muteBtn" class="btn btn-dark" style="padding:8px 10px">🔊</button>
+          </div>
+        </div>
+        <div id="promptBar" class="panel" style="padding:10px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+          <span id="promptTxt" style="font-weight:800;color:#fde68a">اضغط ابدأ اللعب</span>
+          <span style="color:#22d3ee;font-size:13px">🔁 إعادة الصوت</span>
+        </div>
+        <div class="shooter-wrap">
+          <canvas id="shooterCanvas"></canvas>
+          <div id="ov" class="overlay">
+            <div class="panel" style="max-width:340px">
+              <h2 id="ovTitle" style="margin:0 0 8px">🎯 صائد الحروف</h2>
+              <p id="ovSub" style="color:#cbd5e1;font-size:14px;line-height:1.7">استمع لصوت الحرف العربي واضغط عليه أثناء سقوطه لتفجيره!</p>
+              <button id="startBtn" class="btn btn-cyan" style="width:100%">ابدأ اللعب</button>
+            </div>
+          </div>
+        </div>`;
+
+      const cv = document.getElementById('shooterCanvas'), ctx = cv.getContext('2d');
+      function resize() { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; }
+      resize(); window.addEventListener('resize', resize);
+
+      function updateHud() {
+        document.getElementById('scEl').textContent = `النقاط: ${score} • الأعلى: ${best}`;
+        document.getElementById('lvEl').textContent = '❤️'.repeat(lives) + '🖤'.repeat(Math.max(0, 4 - lives));
+        document.getElementById('promptTxt').textContent = target ? (showHint ? `أطلق على الحرف: ${target[0]} (${target[1]})` : 'استمع للحرف وأطلق عليه الآن!') : 'اضغط ابدأ اللعب';
+      }
+      function spawnOrb(startY) {
+        const w = cv.width, r = Math.max(36, Math.min(54, w * 0.088));
+        const used = new Set(orbs.map((o) => o.l[0]));
+        const pool = LETTERS.filter((l) => !used.has(l[0]));
+        const l = (pool.length ? pool : LETTERS)[Math.floor(Math.random() * (pool.length || LETTERS.length))];
+        const x = r + 16 + Math.random() * Math.max(10, w - (r + 16) * 2);
+        orbs.push({ l, x, y: startY != null ? startY : -r, r, vy: (cv.height * 0.13 + score * 0.25) * (0.85 + Math.random() * 0.3) });
+      }
+      function pickTarget() {
+        const cand = orbs.filter((o) => o.y < cv.height * 0.6);
+        if (!cand.length) spawnOrb(80);
+        const chosen = (cand.length ? cand : orbs)[Math.floor(Math.random() * (cand.length || orbs.length))];
+        target = chosen.l;
+        if (!muted) speakArabic(target[1]);
+        updateHud();
+      }
+      function startGame() {
+        score = 0; lives = 4; combo = 0; orbs = []; lasers = []; sparks = []; running = true; lastT = performance.now();
+        document.getElementById('ov').style.display = 'none';
+        for (let i = 0; i < 4; i++) spawnOrb(70 + i * 85);
+        pickTarget(); updateHud();
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+      }
+      function endGame() {
+        running = false;
+        if (score > best) { best = score; localStorage.setItem('tasaly_shooter_best', best); }
+        if (!muted) beep(220, 0.35, 'sawtooth', 0.18);
+        document.getElementById('ovTitle').textContent = 'انتهت الجولة! 💥';
+        document.getElementById('ovSub').textContent = `نقاطك: ${score} • أعلى نتيجة: ${best}`;
+        document.getElementById('startBtn').textContent = 'العب مجدداً';
+        document.getElementById('ov').style.display = 'flex';
+        updateHud();
+      }
+      function loop(now) {
+        if (!running) return;
+        const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+        spawnAcc += dt;
+        if (orbs.length < 5 && spawnAcc > 0.75) { spawnAcc = 0; spawnOrb(); }
+        for (let i = orbs.length - 1; i >= 0; i--) {
+          orbs[i].y += orbs[i].vy * dt;
+          if (orbs[i].y - orbs[i].r > cv.height - 90) {
+            const wasTarget = target && orbs[i].l[0] === target[0];
+            orbs.splice(i, 1);
+            if (wasTarget) { lives--; combo = 0; if (!muted) beep(180, 0.18, 'square', 0.14); updateHud(); if (lives <= 0) { endGame(); return; } pickTarget(); }
+          }
+        }
+        if (target && !orbs.some((o) => o.l[0] === target[0])) pickTarget();
+        lasers.forEach((b) => b.life -= dt * 5); lasers = lasers.filter((b) => b.life > 0);
+        sparks.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 2; }); sparks = sparks.filter((p) => p.life > 0);
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.strokeStyle = 'rgba(239,68,68,.35)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, cv.height - 90); ctx.lineTo(cv.width, cv.height - 90); ctx.stroke();
+
+        for (const b of lasers) {
+          ctx.strokeStyle = b.c; ctx.globalAlpha = Math.max(0, b.life); ctx.lineWidth = 10 * b.life;
+          ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke(); ctx.globalAlpha = 1;
+        }
+        for (const o of orbs) {
+          ctx.fillStyle = o.l[2]; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(o.r * 1.1)}px Tajawal, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.l[0], o.x, o.y + 4);
+        }
+        for (const p of sparks) {
+          ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.life);
+          ctx.beginPath(); ctx.arc(p.x, p.y, 6 * p.life, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+        }
+        const cx = cv.width / 2, cy = cv.height - 46;
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(angle) * 56, cy + Math.sin(angle) * 56); ctx.stroke();
+        ctx.fillStyle = '#8b5cf6'; ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill();
+        raf = requestAnimationFrame(loop);
+      }
+      cv.addEventListener('pointerdown', (e) => {
+        if (!running) return;
+        const rect = cv.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * devicePixelRatio, y = (e.clientY - rect.top) * devicePixelRatio;
+        const cx = cv.width / 2, cy = cv.height - 46;
+        angle = Math.atan2(y - cy, x - cx);
+        let hit = null, bestD = Infinity;
+        for (const o of orbs) { const d = Math.hypot(o.x - x, o.y - y); if (d <= o.r * 1.45 && d < bestD) { bestD = d; hit = o; } }
+        if (!hit) { lasers.push({ x1: cx, y1: cy, x2: x, y2: y, c: '#22d3ee', life: 1 }); return; }
+        if (target && hit.l[0] === target[0]) {
+          lasers.push({ x1: cx, y1: cy, x2: hit.x, y2: hit.y, c: '#fbbf24', life: 1 });
+          for (let i = 0; i < 18; i++) { const a = Math.random() * 6.28; sparks.push({ x: hit.x, y: hit.y, vx: Math.cos(a) * 280, vy: Math.sin(a) * 280, c: i % 2 ? '#fbbf24' : hit.l[2], life: 1 }); }
+          orbs = orbs.filter((o) => o !== hit);
+          combo++; score += 20 + Math.min(30, (combo - 1) * 5);
+          if (score > best) { best = score; localStorage.setItem('tasaly_shooter_best', best); }
+          if (!muted) beep(760, 0.14, 'triangle', 0.2);
+          while (orbs.length < 4) spawnOrb();
+          pickTarget(); updateHud();
+        } else {
+          lasers.push({ x1: cx, y1: cy, x2: hit.x, y2: hit.y, c: '#ef4444', life: 1 });
+          lives--; combo = 0; if (!muted) beep(170, 0.2, 'sawtooth', 0.16);
+          updateHud(); if (lives <= 0) endGame(); else if (!muted && target) speakArabic(target[1]);
+        }
+      });
+      document.getElementById('startBtn').onclick = startGame;
+      document.getElementById('bk').onclick = () => setView(showHub);
+      document.getElementById('hintBtn').onclick = () => { showHint = !showHint; updateHud(); };
+      document.getElementById('muteBtn').onclick = () => { muted = !muted; document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊'; };
+      document.getElementById('promptBar').onclick = () => { if (target && !muted) speakArabic(target[1]); };
+      return () => { running = false; cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
+    }
+
+    // ================= 2. CONNECT FOUR =================
+    function showConnectFour() {
+      let vsAi = true, board = Array.from({ length: 6 }, () => Array(7).fill(0)), turn = 1, winner = 0, winCells = [];
+      function checkWin(b, p) {
+        const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+        for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) if (b[r][c] === p) {
+          for (const [dr, dc] of dirs) {
+            const line = [[r, c]];
+            for (let k = 1; k < 4; k++) { const nr = r + dr * k, nc = c + dc * k; if (nr >= 0 && nr < 6 && nc >= 0 && nc < 7 && b[nr][nc] === p) line.push([nr, nc]); }
+            if (line.length === 4) return line;
+          }
+        }
+        return null;
+      }
+      function drop(col) {
+        if (winner) return;
+        let row = -1; for (let r = 5; r >= 0; r--) if (board[r][col] === 0) { row = r; break; }
+        if (row < 0) return;
+        board[row][col] = turn; beep(turn === 1 ? 520 : 420, 0.08);
+        const w = checkWin(board, turn);
+        if (w) { winner = turn; winCells = w; beep(780, 0.25); }
+        else if (board[0].every((v) => v !== 0)) winner = 3;
+        else turn = turn === 1 ? 2 : 1;
+        render();
+        if (vsAi && !winner && turn === 2) setTimeout(aiMove, 260);
+      }
+      function aiMove() {
+        const cols = [3,2,4,1,5,0,6].filter((c) => board[0][c] === 0);
+        for (const p of [2, 1]) {
+          for (const c of cols) {
+            let r = 5; while (r >= 0 && board[r][c] !== 0) r--;
+            board[r][c] = p; const ok = !!checkWin(board, p); board[r][c] = 0;
+            if (ok) { drop(c); return; }
+          }
+        }
+        drop(cols[Math.floor(Math.random() * Math.min(3, cols.length))]);
+      }
+      function render() {
+        const status = winner === 1 ? '🎉 فاز اللاعب الأحمر!' : winner === 2 ? (vsAi ? '🤖 فاز الكمبيوتر!' : '🎉 فاز اللاعب الأصفر!') : winner === 3 ? 'تعادل!' : (turn === 1 ? 'دور الأحمر 🔴' : (vsAi ? 'يفكر الكمبيوتر… 🟡' : 'دور الأصفر 🟡'));
+        const isWin = (r, c) => winCells.some(([wr, wc]) => wr === r && wc === c);
+        root.innerHTML = `
+          <div class="topbar"><button id="bk" class="btn btn-dark" style="padding:8px 12px">← عودة</button><strong>🔴 الأربعة تربح</strong><button id="rst" class="btn btn-cyan" style="padding:8px 12px">إعادة</button></div>
+          <div class="seg"><button id="mAi" class="${vsAi ? 'active' : ''}">ضد الذكاء 🤖</button><button id="m2p" class="${!vsAi ? 'active' : ''}">لاعبان 👥</button></div>
+          <div class="panel" style="text-align:center;font-weight:800;font-size:17px">${status}</div>
+          <div class="c4-board">${board.map((row, r) => row.map((v, c) => `<div class="c4-cell ${v===1?'p1':v===2?'p2':''} ${isWin(r,c)?'win':''}" data-c="${c}"></div>`).join('')).join('')}</div>`;
+        document.getElementById('bk').onclick = () => setView(showHub);
+        document.getElementById('rst').onclick = () => { board = Array.from({ length: 6 }, () => Array(7).fill(0)); turn = 1; winner = 0; winCells = []; render(); };
+        document.getElementById('mAi').onclick = () => { vsAi = true; document.getElementById('rst').click(); };
+        document.getElementById('m2p').onclick = () => { vsAi = false; document.getElementById('rst').click(); };
+        root.querySelectorAll('[data-c]').forEach((el) => el.onclick = () => { if (!vsAi || turn === 1) drop(+el.dataset.c); });
+      }
+      render();
+    }
+
+    // ================= 3. FLAGS QUIZ =================
+    const COUNTRIES = [
+      ['EG','مصر','🇪🇬','العربية','القاهرة'],['SA','السعودية','🇸🇦','العربية','الرياض'],['AE','الإمارات','🇦🇪','العربية','أبوظبي'],
+      ['MA','المغرب','🇲🇦','العربية','الرباط'],['JO','الأردن','🇯🇴','العربية','عمّان'],['LB','لبنان','🇱🇧','العربية','بيروت'],
+      ['IQ','العراق','🇮🇶','العربية','بغداد'],['TN','تونس','🇹🇳','العربية','تونس'],['DZ','الجزائر','🇩🇿','العربية','الجزائر'],
+      ['PS','فلسطين','🇵🇸','العربية','القدس'],['KW','الكويت','🇰🇼','العربية','الكويت'],['QA','قطر','🇶🇦','العربية','الدوحة'],
+      ['OM','عُمان','🇴🇲','العربية','مسقط'],['JP','اليابان','🇯🇵','اليابانية','طوكيو'],['KR','كوريا الجنوبية','🇰🇷','الكورية','سيول'],
+      ['CN','الصين','🇨🇳','الصينية','بكين'],['IN','الهند','🇮🇳','الهندية','نيودلهي'],['TR','تركيا','🇹🇷','التركية','أنقرة'],
+      ['IR','إيران','🇮🇷','الفارسية','طهران'],['ID','إندونيسيا','🇮🇩','الإندونيسية','جاكرتا'],['PK','باكستان','🇵🇰','الأردية','إسلام آباد'],
+      ['TH','تايلاند','🇹🇭','التايلاندية','بانكوك'],['VN','فيتنام','🇻🇳','الفيتنامية','هانوي'],['FR','فرنسا','🇫🇷','الفرنسية','باريس'],
+      ['DE','ألمانيا','🇩🇪','الألمانية','برلين'],['ES','إسبانيا','🇪🇸','الإسبانية','مدريد'],['IT','إيطاليا','🇮🇹','الإيطالية','روما'],
+      ['PT','البرتغال','🇵🇹','البرتغالية','لشبونة'],['BR','البرازيل','🇧🇷','البرتغالية','برازيليا'],['GB','المملكة المتحدة','🇬🇧','الإنجليزية','لندن'],
+      ['US','الولايات المتحدة','🇺🇸','الإنجليزية','واشنطن'],['AU','أستراليا','🇦🇺','الإنجليزية','كانبرا'],['RU','روسيا','🇷🇺','الروسية','موسكو'],
+      ['GR','اليونان','🇬🇷','اليونانية','أثينا'],['SE','السويد','🇸🇪','السويدية','ستوكهولم'],['NL','هولندا','🇳🇱','الهولندية','أمستردام'],
+      ['PL','بولندا','🇵🇱','البولندية','وارسو'],['NO','النرويج','🇳🇴','النرويجية','أوسلو'],['FI','فنلندا','🇫🇮','الفنلندية','هلسنكي'],
+      ['MX','المكسيك','🇲🇽','الإسبانية','مكسيكو سيتي'],['AR','الأرجنتين','🇦🇷','الإسبانية','بوينس آيرس'],['UA','أوكرانيا','🇺🇦','الأوكرانية','كييف']
+    ];
+    const LANGS = [...new Set(COUNTRIES.map((c) => c[3]))];
+    const shuf = (a) => [...a].sort(() => Math.random() - 0.5);
+
+    function showQuiz() {
+      let best = +(localStorage.getItem('tasaly_quiz_best') || 0);
+      let phase = 'menu', mode = 'mixed', qs = [], qi = 0, score = 0, okCnt = 0, streak = 0, sec = 15, picked = null, iv = 0;
+
+      function start(m) {
+        mode = m; score = 0; okCnt = 0; streak = 0; qi = 0; picked = null;
+        qs = shuf(COUNTRIES).slice(0, 10).map((c, i) => {
+          const kind = m === 'flags' ? (i % 3 === 2 ? 'c2f' : 'f2c') : m === 'langs' ? (i % 3 === 2 ? 'l2c' : 'c2l') : ['f2c','c2l','c2f','l2c'][i % 4];
+          if (kind === 'f2c') return { kind, c, prompt: 'ما اسم الدولة صاحبة هذا العلم؟', emoji: c[2], title: '', ans: c[0], opts: shuf([...shuf(COUNTRIES.filter((x) => x[0] !== c[0])).slice(0, 3), c]).map((x) => ({ id: x[0], label: x[1] })) };
+          if (kind === 'c2f') return { kind, c, prompt: 'اختر علم الدولة التالية:', emoji: '', title: c[1], ans: c[0], opts: shuf([...shuf(COUNTRIES.filter((x) => x[0] !== c[0])).slice(0, 3), c]).map((x) => ({ id: x[0], label: x[2], flag: true })) };
+          if (kind === 'c2l') return { kind, c, prompt: 'ما هي اللغة الرسمية في هذه الدولة؟', emoji: c[2], title: c[1], ans: c[3], opts: shuf([...shuf(LANGS.filter((l) => l !== c[3])).slice(0, 3), c[3]]).map((l) => ({ id: l, label: l })) };
+          return { kind, c, prompt: 'أي من هذه الدول لغتها الرسمية هي:', emoji: '🗣️', title: c[3], ans: c[0], opts: shuf([...shuf(COUNTRIES.filter((x) => x[3] !== c[3])).slice(0, 3), c]).map((x) => ({ id: x[0], label: `${x[2]}  ${x[1]}` })) };
+        });
+        phase = 'play'; startQ();
+      }
+      function startQ() {
+        clearInterval(iv); sec = 15; picked = null; render();
+        iv = setInterval(() => {
+          sec--; const tf = document.getElementById('tFill'), tt = document.getElementById('tTxt');
+          if (tf) tf.style.width = `${(sec / 15) * 100}%`;
+          if (tt) tt.textContent = `${sec}ث`;
+          if (sec <= 0) { clearInterval(iv); picked = '__timeout__'; streak = 0; render(); setTimeout(nextQ, 1500); }
+        }, 1000);
+      }
+      function nextQ() {
+        if (qi + 1 < qs.length) { qi++; startQ(); }
+        else {
+          clearInterval(iv);
+          if (score > best) { best = score; localStorage.setItem('tasaly_quiz_best', best); }
+          phase = 'done'; render();
+        }
+      }
+      function render() {
+        if (phase === 'menu') {
+          root.innerHTML = `
+            <div class="topbar"><button id="bk" class="btn btn-dark" style="padding:8px 12px">← عودة</button><strong>🌍 أعلام ولغات</strong><span class="pill">🏆 ${best}</span></div>
+            <div class="panel" style="text-align:center"><div style="font-size:32px">🌍 🇪🇬 🇯🇵 🇫🇷 🇧🇷</div><h2 style="margin:8px 0 4px">مسابقة أعلام الدول ولغاتها</h2><p style="color:#94a3b8;margin:0;font-size:13.5px">10 أسئلة مشوّقة مع مؤقّت وسلسلة نقاط</p></div>
+            <button class="quiz-opt" data-m="mixed" style="background:linear-gradient(135deg,#059669,#0d9488)">🌐 مسابقة شاملة (أعلام ولغات)</button>
+            <button class="quiz-opt" data-m="flags" style="background:linear-gradient(135deg,#2563eb,#06b6d4)">🚩 أعلام الدول فقط</button>
+            <button class="quiz-opt" data-m="langs" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">🗣️ لغات العالم فقط</button>`;
+          document.getElementById('bk').onclick = () => setView(showHub);
+          root.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => start(b.dataset.m));
+        } else if (phase === 'play') {
+          const q = qs[qi];
+          const optsHtml = q.kind === 'c2f'
+            ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${q.opts.map((o) => `<button class="quiz-opt flag-grid ${picked ? (o.id===q.ans?'ok':o.id===picked?'bad':'') : ''}" data-o="${o.id}">${o.label}</button>`).join('')}</div>`
+            : q.opts.map((o) => `<button class="quiz-opt ${picked ? (o.id===q.ans?'ok':o.id===picked?'bad':'') : ''}" data-o="${o.id}">${o.label}</button>`).join('');
+          root.innerHTML = `
+            <div class="topbar"><button id="bk" class="btn btn-dark" style="padding:8px 12px">←</button><span class="pill">${qi+1} / ${qs.length}</span><strong style="color:#22d3ee">${score} نقطة</strong></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div class="timer-bar" style="flex:1;margin:0"><div id="tFill" class="timer-fill" style="width:${(sec/15)*100}%"></div></div><span id="tTxt" style="font-size:13px;font-weight:800">${sec}ث</span></div>
+            <div class="panel" style="text-align:center">
+              <div style="color:#cbd5e1;font-size:15px">${q.prompt}</div>
+              ${q.emoji ? `<div style="font-size:74px;margin:8px 0">${q.emoji}</div>` : ''}
+              ${q.title ? `<div style="font-size:28px;font-weight:900;margin:8px 0">${q.title}</div>` : ''}
+            </div>
+            ${optsHtml}
+            ${picked ? `<div class="panel" style="border-color:${picked===q.ans?'#10b981':'#ef4444'}">${q.c[2]} <strong>${q.c[1]}</strong> • العاصمة: ${q.c[4]} • اللغة: ${q.c[3]}</div>` : ''}`;
+          document.getElementById('bk').onclick = () => { clearInterval(iv); phase = 'menu'; render(); };
+          if (!picked) root.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => {
+            clearInterval(iv); picked = b.dataset.o;
+            if (picked === q.ans) { okCnt++; streak++; score += 100 + sec * 4 + Math.min(40, (streak - 1) * 10); beep(740, 0.14); }
+            else { streak = 0; beep(200, 0.18, 'sawtooth'); }
+            render(); setTimeout(nextQ, 1400);
+          });
+        } else {
+          root.innerHTML = `
+            <div class="panel" style="text-align:center;margin-top:30px">
+              <div style="font-size:48px">🏆</div>
+              <h2>نتيجتك: ${score} نقطة</h2>
+              <p style="color:#94a3b8">الإجابات الصحيحة: ${okCnt} من ${qs.length} • أعلى نتيجة: ${best}</p>
+              <button id="again" class="btn btn-green" style="width:100%;margin-bottom:10px">العب مجدداً</button>
+              <button id="home" class="btn btn-dark" style="width:100%">العودة للرئيسية</button>
+            </div>`;
+          document.getElementById('again').onclick = () => start(mode);
+          document.getElementById('home').onclick = () => setView(showHub);
+        }
+      }
+      render();
+      return () => clearInterval(iv);
+    }
+
+    // ================= 4. TIC TAC TOE =================
+    function showTicTacToe() {
+      let vsAi = true, b = Array(9).fill(''), turn = 'X', winLine = null, done = false;
+      const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const winnerOf = (arr) => { for (const l of LINES) if (arr[l[0]] && arr[l[0]] === arr[l[1]] && arr[l[1]] === arr[l[2]]) return { w: arr[l[0]], l }; return null; };
+      function minimax(arr, isMax) {
+        const res = winnerOf(arr); if (res) return res.w === 'O' ? 10 : -10;
+        if (arr.every(Boolean)) return 0;
+        let best = isMax ? -99 : 99;
+        for (let i = 0; i < 9; i++) if (!arr[i]) {
+          arr[i] = isMax ? 'O' : 'X';
+          const v = minimax(arr, !isMax); arr[i] = '';
+          best = isMax ? Math.max(best, v) : Math.min(best, v);
+        }
+        return best;
+      }
+      function play(i) {
+        if (done || b[i]) return;
+        b[i] = turn; beep(turn === 'X' ? 560 : 440, 0.08);
+        const res = winnerOf(b);
+        if (res) { done = true; winLine = res.l; beep(800, 0.22); }
+        else if (b.every(Boolean)) done = true;
+        else turn = turn === 'X' ? 'O' : 'X';
+        render();
+        if (vsAi && !done && turn === 'O') setTimeout(() => {
+          let bestS = -99, mv = -1;
+          for (let k = 0; k < 9; k++) if (!b[k]) { b[k] = 'O'; const s = minimax(b, false); b[k] = ''; if (s > bestS) { bestS = s; mv = k; } }
+          if (mv >= 0) play(mv);
+        }, 220);
+      }
+      function render() {
+        const res = winnerOf(b);
+        const st = res ? `🎉 الفائز: ${res.w}` : done ? 'تعادل!' : `دور ${turn}`;
+        root.innerHTML = `
+          <div class="topbar"><button id="bk" class="btn btn-dark" style="padding:8px 12px">← عودة</button><strong>❌ إكس أو (XO)</strong><button id="rst" class="btn btn-cyan" style="padding:8px 12px">إعادة</button></div>
+          <div class="seg"><button id="mAi" class="${vsAi?'active':''}">ضد الذكاء 🤖</button><button id="m2p" class="${!vsAi?'active':''}">لاعبان 👥</button></div>
+          <div class="panel" style="text-align:center;font-weight:800;font-size:18px">${st}</div>
+          <div class="ttt-board">${b.map((v, i) => `<div class="ttt-cell ${v==='X'?'x':v==='O'?'o':''} ${winLine&&winLine.includes(i)?'win':''}" data-i="${i}">${v}</div>`).join('')}</div>`;
+        document.getElementById('bk').onclick = () => setView(showHub);
+        document.getElementById('rst').onclick = () => { b = Array(9).fill(''); turn = 'X'; winLine = null; done = false; render(); };
+        document.getElementById('mAi').onclick = () => { vsAi = true; document.getElementById('rst').click(); };
+        document.getElementById('m2p').onclick = () => { vsAi = false; document.getElementById('rst').click(); };
+        root.querySelectorAll('[data-i]').forEach((el) => el.onclick = () => { if (!vsAi || turn === 'X') play(+el.dataset.i); });
+      }
+      render();
+    }
+
+    setView(showHub);
+  })();
+  </script>
+</body>
+</html>
