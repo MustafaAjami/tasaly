@@ -9,9 +9,8 @@
 
 ## التحميل المباشر (Android APK)
 
-اضغط على الرابط التالي لبدء تحميل التطبيق مباشرة على جهازك:
-
-👉 **[تحميل تطبيق تسالي (tasaly.apk)](https://github.com/MustafaAjami/tasaly/releases/latest/download/tasaly.apk)**
+- **صفحة المشاركة والتنزيل التلقائي:** https://mustafaajami.github.io/tasaly/
+- 👉 **[تحميل تطبيق تسالي مباشرة (tasaly.apk)](https://github.com/MustafaAjami/tasaly/releases/latest/download/tasaly.apk)**
 
 ### خطوات التثبيت على هاتف أندرويد
 1. اضغط على رابط التحميل أعلاه ليبدأ تنزيل ملف `tasaly.apk` فوراً.
