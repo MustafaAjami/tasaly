@@ -1,0 +1,40 @@
+name: Publish Tasaly APK Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "releases/*.apk"
+      - ".github/workflows/publish-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish signed APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK_FILE=$(ls -t releases/*.apk | head -n 1)
+          if [ -z "$APK_FILE" ]; then
+            echo "No APK found in releases/"
+            exit 1
+          fi
+          cp "$APK_FILE" tasaly.apk
+          TAG="v1.1"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" tasaly.apk --clobber
+          else
+            gh release create "$TAG" tasaly.apk \
+              --title "تسالي (Tasaly) v1.1" \
+              --notes "تطبيق تسالي — منصة الألعاب الصغيرة (صائد الحروف، الأربعة تربح، أعلام ولغات، إكس أو). اضغط على ملف tasaly.apk للتحميل المباشر ثم التثبيت." \
+              --latest
+          fi
