@@ -94,6 +94,7 @@
     <a id="altDlBtn" class="btn btn-secondary" href="https://github.com/MustafaAjami/tasaly/releases/latest/download/Tasaly-Windows-Setup.exe">
       💻 تحميل نسخة الكمبيوتر (ويندوز EXE)
     </a>
+    <a id="iosDlBtn" class="btn btn-secondary" href="./app/">🍎 تشغيل وتثبيت على آيفون (iOS)</a>
     <button id="shareBtn" type="button" class="btn btn-ghost">مشاركة رابط التطبيق ↗</button>
 
     <section id="androidSteps" class="steps">
@@ -115,6 +116,15 @@
       </ol>
     </section>
 
+    <section id="iosSteps" class="steps" hidden>
+      <h2>خطوات التثبيت السريعة على آيفون (iOS):</h2>
+      <ol>
+        <li>اضغط زر <strong>«تشغيل وتثبيت على آيفون»</strong> ليفتح التطبيق مباشرة في Safari.</li>
+        <li>اضغط زر <strong>المشاركة ⬆</strong> أسفل شاشة Safari.</li>
+        <li>اختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong> ليظهر بأيقونته على شاشتك.</li>
+      </ol>
+    </section>
+
     <p id="footNote" class="foot">متوفر لأنظمة Android 8.0 فأحدث و Windows 10/11 (64-bit)</p>
   </main>
 
@@ -131,16 +141,20 @@
       var shareBtn = document.getElementById("shareBtn");
       var androidSteps = document.getElementById("androidSteps");
       var windowsSteps = document.getElementById("windowsSteps");
+      var iosSteps = document.getElementById("iosSteps");
+      var iosDlBtn = document.getElementById("iosDlBtn");
       var footNote = document.getElementById("footNote");
       var triggered = false;
 
       var ua = navigator.userAgent || "";
       var isAndroid = /Android/i.test(ua);
-      var isWindows = !isAndroid && /Windows/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isWindows = !isAndroid && !isIOS && /Windows/i.test(ua);
 
       function showSteps(target) {
         androidSteps.hidden = target !== "android";
         windowsSteps.hidden = target !== "windows";
+        if (iosSteps) iosSteps.hidden = target !== "ios";
       }
 
       function startDownload(url, msg) {
@@ -154,7 +168,17 @@
         a.remove();
       }
 
-      if (isWindows) {
+      if (isIOS) {
+        badgeEl.textContent = "نسخة آيفون وآيباد (iOS) • مجاني بالكامل";
+        dlBtn.href = "./app/";
+        dlBtn.textContent = "🍎 تشغيل وتثبيت على آيفون الآن";
+        altDlBtn.href = APK_URL;
+        altDlBtn.textContent = "📱 تحميل نسخة أندرويد (APK)";
+        if (iosDlBtn) { iosDlBtn.href = WIN_URL; iosDlBtn.textContent = "💻 تحميل نسخة ويندوز (EXE)"; }
+        footNote.textContent = "يعمل مباشرة على Safari في آيفون وآيباد — ومتوفر أيضًا لأندرويد وويندوز";
+        showSteps("ios");
+        statusEl.textContent = "اضغط الزر الذهبي بالأسفل لتشغيل تطبيق تسالي مباشرة على الآيفون وإضافته للشاشة الرئيسية.";
+      } else if (isWindows) {
         badgeEl.textContent = "نسخة الكمبيوتر (ويندوز EXE) • 4 ألعاب في تطبيق واحد";
         dlBtn.href = WIN_URL;
         dlBtn.textContent = "⬇ تحميل نسخة ويندوز (EXE)";
