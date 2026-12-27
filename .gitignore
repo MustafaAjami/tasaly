@@ -17,3 +17,8 @@ local.properties
 *.jks
 *.keystore
 keystore.properties
+
+# Desktop Compose build artifacts
+desktop/.gradle/
+desktop/build/
+desktop/release/

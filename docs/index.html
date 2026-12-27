@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>تحميل تطبيق تسالي — منصة الألعاب العربية الصغيرة</title>
-  <meta name="description" content="تطبيق تسالي: أربع ألعاب عربية ممتعة في تطبيق واحد (صائد الحروف، الأربعة تربح، أعلام ولغات، إكس أو).">
+  <meta name="description" content="تطبيق تسالي: أربع ألعاب عربية ممتعة في تطبيق واحد لأندرويد وويندوز (صائد الحروف، الأربعة تربح، أعلام ولغات، إكس أو).">
   <meta name="theme-color" content="#4f46e5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="تحميل تطبيق تسالي (Tasaly)">
-  <meta property="og:description" content="منصة ألعاب عربية ممتعة لأندرويد: صائد الحروف، الأربعة تربح، أعلام ولغات، وإكس أو.">
+  <meta property="og:description" content="منصة ألعاب عربية ممتعة لأندرويد وويندوز: صائد الحروف، الأربعة تربح، أعلام ولغات، وإكس أو.">
   <meta property="og:image" content="https://mustafaajami.github.io/tasaly/icon.png">
   <meta property="og:url" content="https://mustafaajami.github.io/tasaly/">
   <link rel="icon" type="image/png" href="icon.png">
@@ -58,14 +58,20 @@
       box-shadow: 0 6px 20px rgba(251, 191, 36, .32);
     }
     .btn-secondary {
-      margin-top: 10px; background: transparent; color: #e2e8f0;
+      margin-top: 10px; background: rgba(255, 255, 255, .05); color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, .22); font-size: 14.5px; font-weight: 700;
+    }
+    .btn-ghost {
+      margin-top: 10px; background: transparent; color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, .14); font-size: 14px; font-weight: 700;
+      min-height: 46px;
     }
     .steps {
       margin-top: 20px; text-align: right;
       background: rgba(0, 0, 0, .26); border: 1px solid rgba(255, 255, 255, .08);
       border-radius: 16px; padding: 14px 16px;
     }
+    .steps[hidden] { display: none; }
     .steps h2 { margin: 0 0 10px; font-size: 15px; color: #fbbf24; }
     .steps ol { margin: 0; padding: 0 18px 0 0; color: #cbd5e1; font-size: 13.5px; line-height: 1.9; }
     .steps li { margin-bottom: 4px; }
@@ -78,16 +84,19 @@
     <img class="icon" src="icon.png" alt="أيقونة تطبيق تسالي">
     <h1>تسالي</h1>
     <p class="sub">منصة الألعاب العربية الصغيرة: صائد الحروف، الأربعة تربح، أعلام ولغات، وإكس أو (XO)</p>
-    <span class="badge">تطبيق أندرويد (APK) • 4 ألعاب في تطبيق واحد</span>
+    <span id="platformBadge" class="badge">لأندرويد (APK) وويندوز (EXE) • 4 ألعاب في تطبيق واحد</span>
 
-    <div id="dlStatus" class="status">اضغط الزر بالأسفل لتحميل التطبيق وتثبيته على هاتفك الأندرويد.</div>
+    <div id="dlStatus" class="status">اضغط الزر بالأسفل لتحميل التطبيق وتثبيته على جهازك.</div>
 
     <a id="dlBtn" class="btn btn-primary" href="https://github.com/MustafaAjami/tasaly/releases/latest/download/tasaly.apk">
       ⬇ تحميل وتثبيت التطبيق الآن
     </a>
-    <button id="shareBtn" type="button" class="btn btn-secondary">مشاركة رابط التطبيق ↗</button>
+    <a id="altDlBtn" class="btn btn-secondary" href="https://github.com/MustafaAjami/tasaly/releases/latest/download/Tasaly-Windows-Setup.exe">
+      💻 تحميل نسخة الكمبيوتر (ويندوز EXE)
+    </a>
+    <button id="shareBtn" type="button" class="btn btn-ghost">مشاركة رابط التطبيق ↗</button>
 
-    <section class="steps">
+    <section id="androidSteps" class="steps">
       <h2>خطوات التثبيت السريعة على أندرويد:</h2>
       <ol>
         <li>سيبدأ تنزيل ملف <strong>tasaly.apk</strong> تلقائيًا (إذا ظهر تنبيه المتصفح اضغط <strong>تنزيل على أي حال</strong>).</li>
@@ -96,41 +105,107 @@
       </ol>
     </section>
 
-    <p class="foot">يتطلب نظام Android 8.0 فأحدث</p>
+    <section id="windowsSteps" class="steps" hidden>
+      <h2>خطوات التثبيت السريعة على ويندوز:</h2>
+      <ol>
+        <li>سيبدأ تنزيل ملف <strong>Tasaly-Windows-Setup.exe</strong> تلقائيًا.</li>
+        <li>بعد اكتمال التنزيل، افتح الملف لبدء التثبيت.</li>
+        <li>إذا ظهر تنبيه الحماية (<strong>Windows SmartScreen</strong>)، اضغط <strong>معلومات إضافية (More info)</strong> ثم <strong>التشغيل على أي حال (Run anyway)</strong>.</li>
+        <li>اتبع خطوات المُثبّت وسيظهر اختصار <strong>تسالي</strong> على سطح المكتب وفي قائمة ابدأ.</li>
+      </ol>
+    </section>
+
+    <p id="footNote" class="foot">متوفر لأنظمة Android 8.0 فأحدث و Windows 10/11 (64-bit)</p>
   </main>
 
   <script>
     (function () {
       var APK_URL = "https://github.com/MustafaAjami/tasaly/releases/latest/download/tasaly.apk";
+      var WIN_URL = "https://github.com/MustafaAjami/tasaly/releases/latest/download/Tasaly-Windows-Setup.exe";
       var SHARE_URL = "https://mustafaajami.github.io/tasaly/";
-      var SHARE_TEXT = "تطبيق تسالي — ألعاب عربية ممتعة لأندرويد (صائد الحروف، الأربعة تربح، أعلام ولغات، إكس أو)\nتحميل وتثبيت التطبيق:";
+      var SHARE_TEXT = "تطبيق تسالي — ألعاب عربية ممتعة لأندرويد وويندوز (صائد الحروف، الأربعة تربح، أعلام ولغات، إكس أو)\nتحميل وتثبيت التطبيق:";
+      var badgeEl = document.getElementById("platformBadge");
       var statusEl = document.getElementById("dlStatus");
       var dlBtn = document.getElementById("dlBtn");
+      var altDlBtn = document.getElementById("altDlBtn");
       var shareBtn = document.getElementById("shareBtn");
+      var androidSteps = document.getElementById("androidSteps");
+      var windowsSteps = document.getElementById("windowsSteps");
+      var footNote = document.getElementById("footNote");
       var triggered = false;
 
-      function startDownload() {
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isWindows = !isAndroid && /Windows/i.test(ua);
+
+      function showSteps(target) {
+        androidSteps.hidden = target !== "android";
+        windowsSteps.hidden = target !== "windows";
+      }
+
+      function startDownload(url, msg) {
         triggered = true;
-        statusEl.textContent = "جارٍ تنزيل ملف التطبيق… بعد انتهاء التنزيل اضغط «فتح» ثم «تثبيت».";
+        statusEl.textContent = msg;
         var a = document.createElement("a");
-        a.href = APK_URL;
+        a.href = url;
         a.rel = "noopener";
         document.body.appendChild(a);
         a.click();
         a.remove();
       }
 
+      if (isWindows) {
+        badgeEl.textContent = "نسخة الكمبيوتر (ويندوز EXE) • 4 ألعاب في تطبيق واحد";
+        dlBtn.href = WIN_URL;
+        dlBtn.textContent = "⬇ تحميل نسخة ويندوز (EXE)";
+        altDlBtn.href = APK_URL;
+        altDlBtn.textContent = "📱 تحميل نسخة أندرويد (APK)";
+        footNote.textContent = "يتطلب نظام Windows 10/11 (64-bit) — ومتوفر أيضًا لأندرويد";
+        showSteps("windows");
+        statusEl.textContent = "جارٍ تجهيز التنزيل التلقائي لنسخة ويندوز من تطبيق تسالي…";
+        setTimeout(function () {
+          if (!triggered) startDownload(WIN_URL, "جارٍ تنزيل ملف تثبيت ويندوز… بعد انتهاء التنزيل افتح الملف واتبع الخطوات بالأسفل.");
+        }, 900);
+      } else if (isAndroid) {
+        badgeEl.textContent = "تطبيق أندرويد (APK) • 4 ألعاب في تطبيق واحد";
+        dlBtn.href = APK_URL;
+        dlBtn.textContent = "⬇ تحميل وتثبيت تطبيق أندرويد";
+        altDlBtn.href = WIN_URL;
+        altDlBtn.textContent = "💻 تحميل نسخة الكمبيوتر (ويندوز EXE)";
+        footNote.textContent = "يتطلب نظام Android 8.0 فأحدث — ومتوفر أيضًا لويندوز";
+        showSteps("android");
+        statusEl.textContent = "جارٍ تجهيز التنزيل التلقائي لتطبيق تسالي…";
+        setTimeout(function () {
+          if (!triggered) startDownload(APK_URL, "جارٍ تنزيل ملف التطبيق… بعد انتهاء التنزيل اضغط «فتح» ثم «تثبيت».");
+        }, 900);
+      } else {
+        badgeEl.textContent = "لأندرويد (APK) وويندوز (EXE) • 4 ألعاب في تطبيق واحد";
+        dlBtn.href = APK_URL;
+        dlBtn.textContent = "📱 تحميل نسخة أندرويد (APK)";
+        altDlBtn.href = WIN_URL;
+        altDlBtn.textContent = "💻 تحميل نسخة الكمبيوتر (ويندوز EXE)";
+        statusEl.textContent = "اختر النسخة المناسبة لجهازك (أندرويد أو ويندوز) أو شارك الرابط.";
+        androidSteps.hidden = false;
+        windowsSteps.hidden = false;
+      }
+
       dlBtn.addEventListener("click", function () {
         triggered = true;
-        statusEl.textContent = "بدأ التنزيل! بعد اكتمال الملف اضغط «فتح» ثم «تثبيت».";
+        var winClick = dlBtn.href === WIN_URL;
+        showSteps(winClick ? "windows" : "android");
+        statusEl.textContent = winClick
+          ? "بدأ تنزيل نسخة ويندوز! بعد اكتمال الملف افتحه واتبع الخطوات بالأسفل."
+          : "بدأ التنزيل! بعد اكتمال الملف اضغط «فتح» ثم «تثبيت».";
       });
 
-      if (/Android/i.test(navigator.userAgent)) {
-        statusEl.textContent = "جارٍ تجهيز التنزيل التلقائي لتطبيق تسالي…";
-        setTimeout(function () { if (!triggered) startDownload(); }, 900);
-      } else {
-        statusEl.textContent = "هذا الملف مخصّص لهواتف أندرويد (APK) — يمكنك تحميله أو مشاركة الرابط لهاتفك.";
-      }
+      altDlBtn.addEventListener("click", function () {
+        triggered = true;
+        var winClick = altDlBtn.href === WIN_URL;
+        showSteps(winClick ? "windows" : "android");
+        statusEl.textContent = winClick
+          ? "بدأ تنزيل نسخة ويندوز! بعد اكتمال الملف افتحه واتبع الخطوات بالأسفل."
+          : "بدأ تنزيل نسخة أندرويد! انقل الملف إلى هاتفك الأندرويد واضغط «تثبيت».";
+      });
 
       shareBtn.addEventListener("click", function () {
         if (navigator.share) {
